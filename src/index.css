@@ -1,20 +1,116 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply m-0 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+      'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+      'Courier New', monospace;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+@layer components {
+  /* Make Leaflet controls feel like part of the UI (glass + consistent radius) */
+  .leaflet-control-geosearch {
+    @apply rounded-2xl border border-black/10 bg-white/85 shadow-lg shadow-black/5 backdrop-blur;
+  }
 
-body, html {
-  margin: 0;
-  padding: 0;
-  height: 100%;
+  .leaflet-control-geosearch form {
+    @apply m-0;
+  }
+
+  .leaflet-control-geosearch input {
+    @apply h-10 w-72 max-w-[70vw] rounded-xl border border-black/10 bg-white/80 px-3 text-sm text-black/80 outline-none;
+  }
+
+  .leaflet-control-geosearch input::placeholder {
+    @apply text-black/45;
+  }
+
+  .leaflet-control-geosearch button {
+    @apply ml-2 h-10 rounded-xl border border-black/10 bg-white/90 px-3 text-sm font-semibold text-black/70 shadow-sm;
+  }
+
+  .leaflet-control-geosearch button:hover {
+    @apply bg-white;
+  }
+
+  .leaflet-control-geosearch .results {
+    @apply mt-2 overflow-hidden rounded-xl border border-black/10 bg-white/95 shadow-lg shadow-black/5;
+  }
+
+  .leaflet-control-geosearch .results > * {
+    @apply text-sm;
+  }
+
+  .leaflet-control-geosearch .results > * > * {
+    @apply border-b border-black/10;
+  }
+
+  .leaflet-control-geosearch .results > * > *:last-child {
+    @apply border-b-0;
+  }
+
+  .leaflet-control-geosearch .results * {
+    @apply text-black/80;
+  }
+
+  .leaflet-control-layers {
+    @apply overflow-hidden rounded-2xl border border-black/10 bg-white/85 shadow-lg shadow-black/5 backdrop-blur;
+  }
+
+  .leaflet-control-layers-expanded {
+    @apply p-3;
+  }
+
+  .leaflet-control-layers label {
+    @apply cursor-pointer text-sm text-black/80;
+  }
+
+  .leaflet-control-layers-separator {
+    @apply my-2 border-black/10;
+  }
+
+  .leaflet-bar {
+    @apply overflow-hidden rounded-2xl border border-black/10 bg-white/85 shadow-lg shadow-black/5 backdrop-blur;
+  }
+
+  .leaflet-bar a {
+    @apply flex h-10 w-10 items-center justify-center border-0 text-black/70;
+  }
+
+  .leaflet-bar a:hover {
+    @apply bg-black/5 text-black/80;
+  }
+
+  .leaflet-bar a + a {
+    @apply border-t border-black/10;
+  }
+
+  .leaflet-popup-content-wrapper {
+    @apply rounded-2xl border border-black/10 bg-white/95 shadow-lg shadow-black/10;
+  }
+
+  .leaflet-popup-tip {
+    @apply bg-white/95;
+  }
+
+  .leaflet-control-attribution {
+    @apply rounded-xl border border-black/10 bg-white/80 px-2 py-1 text-[11px] text-black/60 shadow-sm backdrop-blur;
+  }
+
+  .leaflet-control-attribution a {
+    @apply text-black/70 underline;
+  }
 }
 
